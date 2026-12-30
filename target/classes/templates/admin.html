@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Quản trị')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4"><h1 class="h3 mb-3">Quản trị</h1><div class="box">
+<p th:if="${param.error}" class="text-danger">Không lưu được: kiểm tra ảnh, cấu hình Cloudinary, email hoặc mật khẩu (từ 8 ký tự).</p>
+<h2 class="h5">Sản phẩm</h2>
+<form th:each="p : ${products}" th:action="@{/admin/products}" method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 mb-2">
+<input type="hidden" name="id" th:value="${p.id}"><input name="name" th:value="${p.name}" class="form-control w-auto" required>
+<input name="price" type="number" min="0" th:value="${p.price}" class="form-control w-auto" required>
+<select name="categoryId" class="form-select w-auto"><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == p.category.id}"></option></select>
+<label><input type="checkbox" name="active" value="true" th:checked="${p.active}"> Đang bán</label><input type="file" name="image" accept="image/*" class="form-control w-auto"><button class="btn btn-dark">Lưu</button></form>
+<h3 class="h6 mt-3">Thêm sản phẩm</h3>
+<form th:action="@{/admin/products}" method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-2">
+<input name="name" placeholder="Tên món" class="form-control w-auto" required><input name="price" type="number" min="0" placeholder="Giá" class="form-control w-auto" required>
+<select name="categoryId" class="form-select w-auto"><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option></select>
+<input type="file" name="image" accept="image/*" class="form-control w-auto"><button class="btn btn-danger">Thêm món</button></form>
+<h2 class="h5 mt-4">Danh mục, topping, chi nhánh</h2>
+<p th:each="c : ${categories}" th:text="|Danh mục: ${c.name}|" class="mb-0"></p>
+<p th:each="t : ${toppings}" th:text="|Topping: ${t.name}, ${t.price} đ|" class="mb-0"></p>
+<p th:each="b : ${branches}" th:text="|Chi nhánh ${b.id}: ${b.name}, ${b.address}|" class="mb-0"></p>
+<form th:action="@{/admin/categories}" method="post" class="d-flex gap-2 my-2"><input name="name" placeholder="Tên danh mục" required><button class="btn btn-sm btn-dark">Thêm danh mục</button></form>
+<form th:action="@{/admin/toppings}" method="post" class="d-flex gap-2 my-2"><input name="name" placeholder="Tên topping" required><input name="price" type="number" min="0" placeholder="Giá" required><button class="btn btn-sm btn-dark">Thêm topping</button></form>
+<form th:action="@{/admin/branches}" method="post" class="d-flex gap-2 my-2"><input name="name" placeholder="Tên chi nhánh" required><input name="address" placeholder="Địa chỉ" required><button class="btn btn-sm btn-dark">Thêm chi nhánh</button></form>
+<h2 class="h5 mt-4">Tài khoản</h2>
+<p th:each="u : ${users}" th:text="|${u.email} (${u.role}) ${u.fullName}|" class="mb-0"></p>
+<form th:action="@{/admin/users}" method="post" class="d-flex flex-wrap gap-2 mt-2"><input name="email" type="email" placeholder="Email" required><input name="fullName" placeholder="Họ tên" required><input name="password" type="password" minlength="8" placeholder="Mật khẩu" required>
+<select name="role"><option>STAFF</option><option>MANAGER</option></select><select name="branchId"><option th:each="b : ${branches}" th:value="${b.id}" th:text="${b.name}"></option></select><button class="btn btn-sm btn-danger">Tạo tài khoản</button></form>
+</div></main></body></html>

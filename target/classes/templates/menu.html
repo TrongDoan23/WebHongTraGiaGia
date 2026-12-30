@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Thực đơn')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<section class="hero mb-4"><h1>Hôm nay uống gì?</h1><p class="mb-0">Chọn món, size và topping, chi nhánh gần bạn sẽ pha ngay.</p></section>
+<div class="d-flex flex-wrap gap-2 mb-3">
+<a class="btn btn-sm" th:classappend="${categoryId == null} ? 'btn-dark' : 'btn-outline-dark'" th:href="@{/}">Tất cả</a>
+<a class="btn btn-sm" th:each="c : ${categories}" th:classappend="${c.id == categoryId} ? 'btn-dark' : 'btn-outline-dark'" th:href="@{/(categoryId=${c.id})}" th:text="${c.name}"></a>
+<form class="ms-auto d-flex gap-2" th:action="@{/}"><input class="form-control form-control-sm" name="q" th:value="${q}" placeholder="Tên món"><button class="btn btn-sm btn-dark text-nowrap">Tìm món</button></form>
+</div>
+<p th:if="${products.isEmpty()}">Không tìm thấy món nào. Hãy thử tên khác hoặc chọn Tất cả.</p>
+<div class="row g-4">
+<div class="col-sm-6 col-lg-4" th:each="p : ${products}"><div class="drink">
+<img class="photo" th:if="${p.imageUrl}" th:src="${p.imageUrl}" th:alt="${p.name}"><div class="photo" th:unless="${p.imageUrl}"><div class="cup"></div></div>
+<div class="p-3"><h2 class="h6" th:text="${p.name}"></h2>
+<div class="price mb-2" th:text="${#numbers.formatDecimal(p.price,0,'POINT',0,'COMMA')} + ' đ'"></div>
+<details><summary>Chọn món</summary>
+<form method="post" th:action="@{/cart/add}" class="d-grid gap-2 mt-2"><input type="hidden" name="productId" th:value="${p.id}">
+<select name="size" class="form-select"><option value="M">Size M</option><option value="L">Size L (+5.000 đ)</option></select>
+<label th:each="t : ${toppings}"><input type="checkbox" name="toppingIds" th:value="${t.id}"> <span th:text="|${t.name} (+${#numbers.formatInteger(t.price,0,'POINT')} đ)|"></span></label>
+<input type="number" name="quantity" value="1" min="1" max="20" class="form-control" aria-label="Số lượng">
+<button class="btn btn-danger">Thêm vào giỏ</button></form></details>
+</div></div></div></div>
+</main></body></html>

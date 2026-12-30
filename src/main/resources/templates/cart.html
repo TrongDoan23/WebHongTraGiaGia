@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Giỏ hàng')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<h1 class="h3 mb-3">Giỏ hàng</h1>
+<p th:if="${param.unavailable}" class="alert alert-warning">Chi nhánh này đang hết một món trong giỏ. Hãy chọn chi nhánh khác hoặc xóa món đó.</p>
+<p th:if="${items.isEmpty()}">Giỏ đang trống. <a href="/">Chọn món</a></p>
+<div class="row g-4" th:unless="${items.isEmpty()}">
+<div class="col-lg-7"><div class="box">
+<form th:each="c,s : ${items}" method="post" th:action="@{/cart/remove}" class="d-flex gap-3 align-items-center border-bottom py-2">
+<input type="hidden" name="index" th:value="${s.index}"><span th:text="|${c.name()} (size ${c.size()}) x ${c.quantity()}|"></span>
+<span class="price ms-auto" th:text="${#numbers.formatDecimal(c.total(),0,'POINT',0,'COMMA')} + ' đ'"></span><button class="btn btn-sm btn-outline-danger">Xóa</button></form>
+<p class="text-end price fs-5 mt-3 mb-0" th:text="|Tổng: ${#numbers.formatDecimal(#aggregates.sum(items.![total()]),0,'POINT',0,'COMMA')} đ|"></p></div></div>
+<div class="col-lg-5"><form method="post" th:action="@{/orders}" class="box d-grid gap-3">
+<label>Chi nhánh<select name="branchId" class="form-select"><option th:each="b : ${branches}" th:value="${b.id}" th:text="${b.name}"></option></select></label>
+<label>Địa chỉ giao hàng<input name="address" class="form-control" required></label><button class="btn btn-danger">Đặt hàng</button></form></div>
+</div>
+</main></body></html>

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Doanh thu đơn hoàn thành')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4"><h1 class="h3 mb-3">Doanh thu đơn hoàn thành</h1><div class="box">
+<p th:if="${rows.isEmpty()}">Chưa có đơn hoàn thành.</p>
+<table class="table" th:unless="${rows.isEmpty()}"><tr><th>Ngày</th><th>Chi nhánh</th><th>Số đơn</th><th>Doanh thu (đ)</th></tr>
+<tr th:each="r : ${rows}"><td th:text="${r.ngay}"></td><td th:text="${r.chiNhanh}"></td><td th:text="${r.soDon}"></td><td th:text="${r.doanhThu}"></td></tr></table>
+</div></main></body></html>

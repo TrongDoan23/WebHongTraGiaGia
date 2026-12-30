@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Món tại chi nhánh')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4"><h1 class="h3 mb-3">Món tại chi nhánh</h1><div class="box">
+<form method="get" th:action="@{/branch}" class="d-flex gap-2 mb-3"><select name="branchId" class="form-select w-auto"><option th:each="b : ${branches}" th:value="${b.id}" th:text="${b.name}" th:selected="${b.id == branchId}"></option></select><button class="btn btn-dark">Xem chi nhánh</button></form>
+<form th:each="i : ${items}" method="post" th:action="@{/branch/toggle}" class="d-flex gap-3 border-bottom py-2">
+<input type="hidden" name="branchId" th:value="${branchId}"><input type="hidden" name="productId" th:value="${i.id()}"><span th:text="${i.name()}"></span>
+<button class="btn btn-sm ms-auto" th:classappend="${i.available()} ? 'btn-success' : 'btn-secondary'" th:text="${i.available()} ? 'Đang còn, bấm để báo hết' : 'Đã hết, bấm để mở bán'"></button></form>
+</div></main></body></html>

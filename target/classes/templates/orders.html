@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Đơn hàng')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="container py-4">
+<h1 class="h3 mb-3">Đơn hàng</h1>
+<p th:if="${orders.isEmpty()}">Chưa có đơn hàng.</p>
+<div th:with="label=${ {'PENDING':'Chờ xác nhận','CONFIRMED':'Đã xác nhận','PREPARING':'Đang pha chế','DELIVERING':'Đang giao','COMPLETED':'Hoàn thành','CANCELLED':'Đã hủy'} }">
+<div th:each="o : ${orders}" class="box mb-3">
+<div class="d-flex justify-content-between"><strong th:text="|Đơn số ${o.id}|"></strong>
+<span class="badge" th:classappend="${o.status == 'COMPLETED'} ? 'text-bg-success' : (${o.status == 'CANCELLED'} ? 'text-bg-secondary' : 'text-bg-warning')" th:text="${label[o.status]}"></span></div>
+<div class="text-muted" th:text="|${o.branch.name}, giao đến ${o.address}|"></div>
+<div th:each="i : ${o.items}" th:text="|${i.product.name} (size ${i.size}) x ${i.quantity}|"></div>
+<div class="price" th:text="${#numbers.formatDecimal(o.total,0,'POINT',0,'COMMA')} + ' đ'"></div>
+<form method="post" th:action="@{/orders/{id}/status(id=${o.id})}" class="d-flex gap-2 mt-2">
+<button th:if="${staff and next.containsKey(o.status)}" name="cancel" value="false" class="btn btn-sm btn-success" th:text="|Chuyển sang: ${label[next.get(o.status)]}|"></button>
+<button th:if="${o.status == 'PENDING'}" name="cancel" value="true" class="btn btn-sm btn-outline-danger">Hủy đơn</button></form>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script>
+const client = new StompJs.Client({brokerURL: location.origin.replace('http','ws') + '/ws'});
+client.onConnect = () => client.subscribe('/user/queue/orders', () => location.reload());
+client.activate();
+</script>
+</main></body></html>

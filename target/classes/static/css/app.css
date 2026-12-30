@@ -1,0 +1,16 @@
+:root{--tea:#7d1f16;--leaf:#1f3d2b;--amber:#e0a526;--paper:#fbfaf7}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--paper)}
+h1,h2,h3{font-weight:800;color:var(--leaf)}
+.top{background:var(--tea)}
+.top a,.top .btn-link{color:#fff;text-decoration:none}
+.top a:hover{color:var(--amber)}
+.brand{font-weight:800;font-size:1.3rem;margin-right:auto}
+.hero{background:var(--leaf);color:#fff;border-radius:1.25rem;padding:2.5rem}
+.hero h1{color:#fff;font-size:2.4rem}
+.drink{background:#fff;border:1px solid #e8dfd3;border-radius:1rem;overflow:hidden;height:100%}
+.photo{height:180px;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;background:#f1e4d3}
+.cup{width:70px;height:100px;background:linear-gradient(var(--amber) 15%,var(--tea) 15%);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%)}
+.price{color:var(--tea);font-weight:800}
+.btn-danger{background:var(--tea);border-color:var(--tea)}
+.box{background:#fff;border:1px solid #e8dfd3;border-radius:1rem;padding:1.25rem}
+summary{cursor:pointer;color:var(--leaf);font-weight:600}
